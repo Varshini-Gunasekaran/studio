@@ -2,7 +2,7 @@
 
 import { useState, useTransition, useRef } from "react";
 import type { AdVariation } from "@/lib/types";
-import { generateAdsAction, regenerateAdAction } from "@/app/actions";
+import { generateAdsAction, regenerateAdAction, generateImageAction } from "@/app/actions";
 import AdGeneratorForm from "@/components/ad-genius/AdGeneratorForm";
 import AdDisplay from "@/components/ad-genius/AdDisplay";
 import Header from "@/components/ad-genius/Header";
@@ -34,12 +34,28 @@ export default function Home() {
           description: result.error,
         });
       } else if (result.data) {
-        const variations = result.data.adVariations.map((ad, index) => ({
-          ...ad,
-          id: `${Date.now()}-${index}`,
-          imageUrl: `https://picsum.photos/seed/${Date.now() + index}/1080/1080`,
-        }));
-        setAdVariations(variations);
+        const variationsWithPlaceholders = result.data.adVariations.map(
+          (ad, index) => ({
+            ...ad,
+            id: `${Date.now()}-${index}`,
+            imageUrl: `https://picsum.photos/seed/${
+              Date.now() + index
+            }/1080/1080?blur=10`,
+          })
+        );
+        setAdVariations(variationsWithPlaceholders);
+
+        // Now, generate images for each variation
+        variationsWithPlaceholders.forEach(async (ad) => {
+          const imageResult = await generateImageAction(ad.imageSuggestion);
+          if (imageResult.data) {
+            handleUpdateAd({...ad, imageUrl: imageResult.data.imageUrl});
+          } else {
+            console.error(
+              `Failed to generate image for: ${ad.imageSuggestion}`
+            );
+          }
+        });
       }
     });
   };
