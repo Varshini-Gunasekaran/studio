@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "Abstract colorful background",
+      "imageUrl": "https://picsum.photos/seed/ad1/1080/1080",
+      "imageHint": "abstract colorful"
+    },
+    {
+      "id": "2",
+      "description": "Modern office setting",
+      "imageUrl": "https://picsum.photos/seed/ad2/1080/1080",
+      "imageHint": "modern office"
+    },
+    {
+      "id": "3",
+      "description": "Nature landscape",
+      "imageUrl": "https://picsum.photos/seed/ad3/1080/1080",
+      "imageHint": "nature landscape"
+    },
+    {
+      "id": "4",
+      "description": "Product on a clean surface",
+      "imageUrl": "https://picsum.photos/seed/ad4/1080/1080",
+      "imageHint": "clean product"
+    },
+    {
+      "id": "5",
+      "description": "People collaborating",
+      "imageUrl": "https://picsum.photos/seed/ad5/1080/1080",
+      "imageHint": "people collaboration"
+    },
+    {
+      "id": "6",
+      "description": "Cityscape at night",
+      "imageUrl": "https://picsum.photos/seed/ad6/1080/1080",
+      "imageHint": "night cityscape"
+    },
+    {
+      "id": "7",
+      "description": "Geometric patterns",
+      "imageUrl": "https://picsum.photos/seed/ad7/1080/1080",
+      "imageHint": "geometric patterns"
+    },
+    {
+      "id": "8",
+      "description": "Minimalist composition",
+      "imageUrl": "https://picsum.photos/seed/ad8/1080/1080",
+      "imageHint": "minimalist composition"
+    }
+  ]
 }
