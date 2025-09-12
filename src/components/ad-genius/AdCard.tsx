@@ -10,22 +10,18 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, Image as ImageIcon, Sparkles, Upload, Loader2 } from "lucide-react";
-import { Textarea } from "../ui/textarea";
+import { CheckCircle, Image as ImageIcon, Upload } from "lucide-react";
 import ImagePicker from "./ImagePicker";
 
 type AdCardProps = {
   ad: AdVariation;
   isSelected: boolean;
-  isRegenerating: boolean;
   onSelect: () => void;
   onUpdate: (ad: AdVariation) => void;
-  onRegenerate: (ad: AdVariation, feedback: string) => void;
 };
 
-const AdCard = forwardRef<HTMLDivElement, AdCardProps>(({ ad, isSelected, isRegenerating, onSelect, onUpdate, onRegenerate }, ref) => {
+const AdCard = forwardRef<HTMLDivElement, AdCardProps>(({ ad, isSelected, onSelect, onUpdate }, ref) => {
   const [localAd, setLocalAd] = useState(ad);
-  const [feedback, setFeedback] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -57,11 +53,6 @@ const AdCard = forwardRef<HTMLDivElement, AdCardProps>(({ ad, isSelected, isRege
     onUpdate(updatedAd);
   };
 
-  const handleRegenerateClick = () => {
-    onRegenerate(localAd, feedback);
-    setFeedback("");
-  }
-  
   return (
     <Card
       ref={ref}
@@ -103,7 +94,7 @@ const AdCard = forwardRef<HTMLDivElement, AdCardProps>(({ ad, isSelected, isRege
         </div>
       </CardContent>
       <CardFooter className="flex-col items-start p-4 bg-card">
-         <div className="flex justify-between w-full mb-4">
+         <div className="flex justify-between w-full">
             <div className="flex gap-2">
                 <input type="file" ref={fileInputRef} onChange={handleImageUpload} accept="image/*" className="hidden" />
                 <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
@@ -119,27 +110,6 @@ const AdCard = forwardRef<HTMLDivElement, AdCardProps>(({ ad, isSelected, isRege
                 <CheckCircle className="mr-2 h-4 w-4" /> {isSelected ? "Selected" : "Select Ad"}
             </Button>
          </div>
-
-        <div className="w-full space-y-2">
-          <Textarea
-            placeholder="Provide feedback to regenerate... (e.g., 'make it funnier')"
-            value={feedback}
-            onChange={(e) => setFeedback(e.target.value)}
-            className="bg-background"
-          />
-          <Button
-            className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
-            disabled={!feedback || isRegenerating}
-            onClick={handleRegenerateClick}
-          >
-            {isRegenerating ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            ) : (
-              <Sparkles className="mr-2 h-4 w-4" />
-            )}
-            Regenerate
-          </Button>
-        </div>
       </CardFooter>
     </Card>
   );

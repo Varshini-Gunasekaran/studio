@@ -2,7 +2,7 @@
 
 import { useState, useTransition, useRef } from "react";
 import type { AdVariation } from "@/lib/types";
-import { generateAdsAction, regenerateAdAction, generateImageAction } from "@/app/actions";
+import { generateAdsAction, generateImageAction } from "@/app/actions";
 import AdGeneratorForm from "@/components/ad-genius/AdGeneratorForm";
 import AdDisplay from "@/components/ad-genius/AdDisplay";
 import Header from "@/components/ad-genius/Header";
@@ -14,8 +14,6 @@ export default function Home() {
   const [adVariations, setAdVariations] = useState<AdVariation[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [selectedAd, setSelectedAd] = useState<AdVariation | null>(null);
-  const [lastInput, setLastInput] = useState<AdCopyInput | null>(null);
-  const [regeneratingId, setRegeneratingId] = useState<string | null>(null);
   const adCardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const { toast } = useToast();
@@ -24,7 +22,6 @@ export default function Home() {
     setError(null);
     setAdVariations([]);
     setSelectedAd(null);
-    setLastInput(data);
     startTransition(async () => {
       const result = await generateAdsAction(data);
       if (result.error) {
@@ -70,43 +67,6 @@ export default function Home() {
     }
   };
 
-  const handleRegenerateAd = (ad: AdVariation, feedback: string) => {
-    if (!lastInput) return;
-    setRegeneratingId(ad.id);
-    startTransition(async () => {
-      try {
-        const result = await regenerateAdAction({
-          originalHeadline: ad.headline,
-          originalBodyText: ad.bodyText,
-          feedback: feedback,
-          productName: lastInput.productName,
-          targetAudience: lastInput.targetAudience,
-          desiredToneStyle: lastInput.toneStyle,
-        });
-
-        if (result.error) {
-          toast({
-            variant: "destructive",
-            title: "Regeneration Failed",
-            description: result.error,
-          });
-        } else if (result.data) {
-          handleUpdateAd({
-            ...ad,
-            headline: result.data.regeneratedHeadline,
-            bodyText: result.data.regeneratedBodyText,
-          });
-          toast({
-            title: "Ad Regenerated!",
-            description: "The ad copy has been updated with your feedback.",
-          });
-        }
-      } finally {
-        setRegeneratingId(null);
-      }
-    });
-  };
-
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -131,8 +91,6 @@ export default function Home() {
             selectedAd={selectedAd}
             onSelectAd={setSelectedAd}
             onUpdateAd={handleUpdateAd}
-            onRegenerateAd={handleRegenerateAd}
-            regeneratingId={regeneratingId}
             adCardRefs={adCardRefs}
           />
         </div>
