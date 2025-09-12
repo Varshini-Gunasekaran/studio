@@ -25,7 +25,7 @@ const AdCopyOutputSchema = z.object({
       bodyText: z.string().describe('The body text of the ad copy.'),
       imageSuggestion: z.string().describe('Suggestions for images or backgrounds. '),
     })
-  ).length(5).describe('An array of 5 ad copy variations.')
+  ).length(5).describe('An array of exactly 5 ad copy variations.')
 });
 export type AdCopyOutput = z.infer<typeof AdCopyOutputSchema>;
 
@@ -44,7 +44,7 @@ Product Description: {{{productDescription}}}
 Target Audience: {{{targetAudience}}}
 Desired Tone/Style: {{{toneStyle}}}
 
-Each ad copy variation should also include suggestions for suitable images or backgrounds.
+Each ad copy variation should also include suggestions for suitable images or backgrounds. You must provide exactly 5 variations.
 
 Output in JSON format:
 {{$schema}}`,
