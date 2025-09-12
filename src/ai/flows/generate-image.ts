@@ -35,7 +35,7 @@ const generateImageFlow = ai.defineFlow(
   async ({prompt}) => {
     const {media} = await ai.generate({
       model: 'googleai/imagen-4.0-fast-generate-001',
-      prompt: `A vibrant, high-quality product photograph for an advertisement: ${prompt}. The image should be eye-catching, well-lit, and suitable for a marketing campaign.`,
+      prompt: `A vibrant, high-quality product photograph for an advertisement: ${prompt}. The image should be eye-catching, well-lit, and suitable for a marketing campaign. The background must include a water source like an ocean, lake, or river.`,
       config: {
         aspectRatio: '1:1',
       },
