@@ -30,24 +30,8 @@ export async function regenerateAdCopyWithFeedback(input: RegenerateAdCopyWithFe
   return regenerateAdCopyWithFeedbackFlow(input);
 }
 
-const decideHowToApplyUserInstructions = ai.defineTool({
-    name: 'decideHowToApplyUserInstructions',
-    description: 'Decides how to apply user instructions to regenerate the ad copy.',
-    inputSchema: z.object({
-      feedback: z.string().describe('Specific feedback on the ad copy.'),
-    }),
-    outputSchema: z.string(),
-  },
-  async (input) => {
-    // Placeholder implementation - replace with actual logic to process feedback
-    // and decide how to apply it.
-    return `Apply the following feedback: ${input.feedback}`;
-  }
-);
-
 const prompt = ai.definePrompt({
   name: 'regenerateAdCopyWithFeedbackPrompt',
-  tools: [decideHowToApplyUserInstructions],
   input: {schema: RegenerateAdCopyWithFeedbackInputSchema},
   output: {schema: RegenerateAdCopyWithFeedbackOutputSchema},
   prompt: `You are an expert advertising copywriter. Based on the user feedback, regenerate the ad copy.
@@ -59,10 +43,9 @@ Product Name: {{{productName}}}
 Target Audience: {{{targetAudience}}}
 Desired Tone/Style: {{{desiredToneStyle}}}
 
-Apply feedback using tool: {{tools.decideHowToApplyUserInstructions feedback=feedback}}
-
-Regenerated Headline: 
-Regenerated Body Text: `,
+Output only the regenerated headline and body text in JSON format.
+{{$schema}}
+`,
 });
 
 const regenerateAdCopyWithFeedbackFlow = ai.defineFlow(
@@ -73,9 +56,12 @@ const regenerateAdCopyWithFeedbackFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
+    if (!output) {
+      throw new Error('Failed to regenerate ad copy.');
+    }
     return {
-      regeneratedHeadline: output?.regeneratedHeadline ?? 'Headline generation failed',
-      regeneratedBodyText: output?.regeneratedBodyText ?? 'Body Text generation failed',
+      regeneratedHeadline: output.regeneratedHeadline,
+      regeneratedBodyText: output.regeneratedBodyText,
     };
   }
 );

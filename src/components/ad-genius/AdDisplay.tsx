@@ -21,6 +21,7 @@ type AdDisplayProps = {
   onSelectAd: (ad: AdVariation) => void;
   onUpdateAd: (ad: AdVariation) => void;
   onRegenerateAd: (ad: AdVariation, feedback: string) => void;
+  regeneratingId: string | null;
   adCardRefs: React.MutableRefObject<(HTMLDivElement | null)[]>;
 };
 
@@ -32,6 +33,7 @@ export default function AdDisplay({
   onSelectAd,
   onUpdateAd,
   onRegenerateAd,
+  regeneratingId,
   adCardRefs,
 }: AdDisplayProps) {
   if (isPending) {
@@ -90,6 +92,7 @@ export default function AdDisplay({
                 ref={el => adCardRefs.current[index] = el}
                 ad={ad}
                 isSelected={selectedAd?.id === ad.id}
+                isRegenerating={regeneratingId === ad.id}
                 onSelect={() => onSelectAd(ad)}
                 onUpdate={onUpdateAd}
                 onRegenerate={onRegenerateAd}

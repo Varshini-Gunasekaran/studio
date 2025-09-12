@@ -10,19 +10,20 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, Image as ImageIcon, Sparkles, Upload } from "lucide-react";
+import { CheckCircle, Image as ImageIcon, Sparkles, Upload, Loader2 } from "lucide-react";
 import { Textarea } from "../ui/textarea";
 import ImagePicker from "./ImagePicker";
 
 type AdCardProps = {
   ad: AdVariation;
   isSelected: boolean;
+  isRegenerating: boolean;
   onSelect: () => void;
   onUpdate: (ad: AdVariation) => void;
   onRegenerate: (ad: AdVariation, feedback: string) => void;
 };
 
-const AdCard = forwardRef<HTMLDivElement, AdCardProps>(({ ad, isSelected, onSelect, onUpdate, onRegenerate }, ref) => {
+const AdCard = forwardRef<HTMLDivElement, AdCardProps>(({ ad, isSelected, isRegenerating, onSelect, onUpdate, onRegenerate }, ref) => {
   const [localAd, setLocalAd] = useState(ad);
   const [feedback, setFeedback] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -55,6 +56,11 @@ const AdCard = forwardRef<HTMLDivElement, AdCardProps>(({ ad, isSelected, onSele
     setLocalAd(updatedAd);
     onUpdate(updatedAd);
   };
+
+  const handleRegenerateClick = () => {
+    onRegenerate(localAd, feedback);
+    setFeedback("");
+  }
   
   return (
     <Card
@@ -123,10 +129,14 @@ const AdCard = forwardRef<HTMLDivElement, AdCardProps>(({ ad, isSelected, onSele
           />
           <Button
             className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
-            disabled={!feedback}
-            onClick={() => onRegenerate(localAd, feedback)}
+            disabled={!feedback || isRegenerating}
+            onClick={handleRegenerateClick}
           >
-            <Sparkles className="mr-2 h-4 w-4" />
+            {isRegenerating ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              <Sparkles className="mr-2 h-4 w-4" />
+            )}
             Regenerate
           </Button>
         </div>
