@@ -25,7 +25,7 @@ const AdCopyOutputSchema = z.object({
       bodyText: z.string().describe('The body text of the ad copy.'),
       imageSuggestion: z.string().describe('Suggestions for images or backgrounds. '),
     })
-  ).describe('An array of ad copy variations.')
+  ).length(5).describe('An array of 5 ad copy variations.')
 });
 export type AdCopyOutput = z.infer<typeof AdCopyOutputSchema>;
 
@@ -37,7 +37,7 @@ const generateAdCopyPrompt = ai.definePrompt({
   name: 'generateAdCopyPrompt',
   input: {schema: AdCopyInputSchema},
   output: {schema: AdCopyOutputSchema},
-  prompt: `You are an expert advertising copywriter. Generate 5 different ad copy variations, including a headline and body text, based on the following product information:
+  prompt: `You are an expert advertising copywriter. Generate exactly 5 different ad copy variations, including a headline and body text, based on the following product information:
 
 Product Name: {{{productName}}}
 Product Description: {{{productDescription}}}
